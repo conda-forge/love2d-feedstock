@@ -1,7 +1,7 @@
 context:
   name: love2d
-  version: 11.5
-  build: ${{ 100 if variant == "latest" else 0 }}
+  version: "11.5"
+  build: ${{ 101 if variant == "latest" else 1 }}
   string_prefix: ${{ "luajit" if variant == "luajit" else "lua5_" }}
 
 package:
@@ -18,11 +18,12 @@ source:
       - patches/0004-find-correct-openal-library-on-windows.patch
       - patches/0005-fix-ssize_t-usage.patch
       - patches/0006-use-lua51-to-find-luajit-on-windows.patch
+      - patches/0007-use-standard-assert-in-utf8-encoder.patch
 
 build:
   number: ${{ build|int }}
   string: ${{ string_prefix }}_h${{ hash }}_${{ build }}
-  skip: 
+  skip:
     # Skip lua51 on windows because lua51 is not available on windows
     - variant == "lua51" and win
 
@@ -44,19 +45,19 @@ requirements:
     - libogg
     - mpg123
     - if: variant == "latest"
-      then: 
+      then:
         - lua
     - if: variant == "lua51"
-      then: 
+      then:
         - lua 5.1.*
     - if: variant == "luajit"
-      then: 
+      then:
         - luajit-openresty
     - if: linux
       then:
         - libgl-devel
         - libglx-devel
-  run_exports: 
+  run_exports:
     - ${{ pin_subpackage(name) }}
 
 tests:
