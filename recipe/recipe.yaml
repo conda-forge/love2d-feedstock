@@ -1,7 +1,7 @@
 context:
   name: love2d
-  version: 11.5
-  build: 1
+  version: "11.5"
+  build: ${{ 101 if variant == "latest" else 1 }}
   string_prefix: ${{ "luajit" if variant == "luajit" else "lua5_" }}
 
 package:
@@ -18,6 +18,7 @@ source:
       - patches/0004-find-correct-openal-library-on-windows.patch
       - patches/0005-fix-ssize_t-usage.patch
       - patches/0006-use-lua51-to-find-luajit-on-windows.patch
+      - patches/0007-use-standard-assert-in-utf8-encoder.patch
 
 build:
   number: ${{ build|int }}
